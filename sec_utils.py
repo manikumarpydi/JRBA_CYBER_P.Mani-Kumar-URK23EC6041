@@ -50,7 +50,11 @@ def roundup(x):
     """CVSS v3.1 Roundup: the smallest number with 1 decimal that is >= x.
     4.02 -> 4.1, 4.0 -> 4.0, 7.51 -> 7.6. Uses whole-number maths, so a floating-point
     result such as 4.000000001 gives 4.0."""
-    return round(x, 1)
+    scaled = x * 10
+    floor = math.floor(scaled)
+    if abs(scaled - floor) < 1e-6:
+        return floor / 10
+    return math.ceil(scaled) / 10
 def cvss_severity(score):
     """CVSS v3.1 qualitative rating:
     0.0 None, 0.1-3.9 Low, 4.0-6.9 Medium, 7.0-8.9 High, 9.0-10.0 Critical."""
