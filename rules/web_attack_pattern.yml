@@ -1,0 +1,29 @@
+title: Web attack pattern
+id: f6a8b0c1-5506-4b6f-c7d8-ae9b8c0d1e14
+status: experimental
+description: A request path (URL-decoded, lower-cased) matches a known web attack pattern
+author: Sembaruthi SOC trainee
+date: 2026-11-20
+logsource:
+  product: nginx
+  service: web
+detection:
+  selection:
+    path_contains:
+      - "../"
+      - "/etc/passwd"
+      - "' or '1'='1"
+      - "union select"
+      - "<script"
+      - "/.env"
+      - "/.git/"
+      - "/wp-admin"
+      - "/wp-login"
+      - "/backup/"
+  condition: selection
+falsepositives:
+  - A legitimate administrator browsing backup or admin pages
+level: high
+tags:
+  - attack.initial_access
+  - attack.t1190

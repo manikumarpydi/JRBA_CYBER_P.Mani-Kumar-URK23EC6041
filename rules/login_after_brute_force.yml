@@ -1,0 +1,21 @@
+title: Login after brute force
+id: c3d5f7b9-2203-4e3c-9a4d-7e5f6a8b9c01
+status: experimental
+description: An accepted SSH password login from an IP that already had 5 or more failures
+author: Sembaruthi SOC trainee
+date: 2026-11-20
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection:
+    process: sshd
+    event: accepted
+    method: password
+  condition: selection | count() by ip >= 1 and prior failed count from same ip >= 5
+falsepositives:
+  - A legitimate user who finally succeeds after several mistyped passwords
+level: critical
+tags:
+  - attack.defense_evasion
+  - attack.t1078

@@ -1,0 +1,21 @@
+title: New local account created
+id: d4e6a8b0-3304-4f4d-a5b6-8f6a7b9c0d12
+status: experimental
+description: A new local user account was created via useradd
+author: Sembaruthi SOC trainee
+date: 2026-11-20
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection:
+    process: useradd
+    event: new_user
+  condition: selection
+falsepositives:
+  - Approved onboarding of a new employee by the IT team
+level: high
+tags:
+  - attack.persistence
+  - attack.privilege_escalation
+  - attack.t1136.001
