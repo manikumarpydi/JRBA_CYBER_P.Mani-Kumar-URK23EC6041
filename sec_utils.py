@@ -64,6 +64,6 @@ def cvss_severity(score):
         return "Low"
     if score < 7.0:
         return "Medium"
-    if score <= 9.0:
+    if score < 9.0:
         return "High"
     return "Critical"
