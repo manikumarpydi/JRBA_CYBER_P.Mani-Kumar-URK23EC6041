@@ -83,10 +83,9 @@ def parse_auth_line(line, year=2026):
         ip = _extract_ip(message)
         port = _extract_port(message)
         method = "password"
-    elif message.startswith("sudo: "):
+    elif process == "sudo":
         event = "sudo"
-        after = message.split("sudo: ", 1)[1]
-        user = after.split()[0]
+        user = message.split()[0]
         cm = re.search(r"COMMAND=(.*)$", message)
         command = cm.group(1).strip() if cm else None
     elif "new user: name=" in message:
